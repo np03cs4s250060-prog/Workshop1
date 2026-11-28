@@ -1,7 +1,7 @@
 <?php
 
-test('returns a successful response', function () {
+test('homepage redirects to students list', function () {
     $response = $this->get('/');
 
-    $response->assertOk();
+    $response->assertRedirect('/students');
 });

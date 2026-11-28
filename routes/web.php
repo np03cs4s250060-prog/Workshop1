@@ -22,7 +22,7 @@ Route::get('/about', function () {
 // Display all students
 Route::get('/students', function () {
     return view('student.list', [
-        'students' => Student::all()
+        'students' => Student::all(),
     ]);
 })->name('students.index');
 
@@ -49,21 +49,27 @@ Route::post('/students', function (Request $request) {
 
 })->name('students.store');
 // Student details
-Route::get('/students/{id}', function ($id) {
-    return view('student.detail', [
-        'student' => Student::findOrFail($id)
+Route::get('/students/{id}', function (int $id) {
+    /** @var view-string $viewName */
+    $viewName = 'student.detail';
+
+    return view($viewName, [
+        'student' => Student::findOrFail($id),
     ]);
 });
 
 // Edit student form
-Route::get('/students/{id}/edit', function ($id) {
-    return view('student.edit', [
-        'student' => Student::findOrFail($id)
+Route::get('/students/{id}/edit', function (int $id) {
+    /** @var view-string $viewName */
+    $viewName = 'student.edit';
+
+    return view($viewName, [
+        'student' => Student::findOrFail($id),
     ]);
 })->name('students.edit');
 
 // Update student
-Route::put('/students/{id}', function (Request $request, $id) {
+Route::put('/students/{id}', function (Request $request, int $id) {
     $student = Student::findOrFail($id);
 
     $validated = $request->validate([
@@ -81,12 +87,12 @@ Route::put('/students/{id}', function (Request $request, $id) {
 
     $student->update($validated);
 
-    return redirect('/students/' . $student->id)
+    return redirect('/students/'.$student->id)
         ->with('success', 'Student updated successfully!');
 })->name('students.update');
 
 // Delete student
-Route::delete('/students/{id}', function ($id) {
+Route::delete('/students/{id}', function (int $id) {
     Student::findOrFail($id)->delete();
 
     return redirect()->route('students.index')
